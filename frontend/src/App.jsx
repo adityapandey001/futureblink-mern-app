@@ -6,6 +6,9 @@ import './App.css';
 import TextInputNode from './components/TextInputNode';
 import ResultNode from './components/ResultNode';
 
+
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const nodeTypes = {
   textInput: TextInputNode,
   resultNode: ResultNode,
@@ -75,7 +78,7 @@ function FlowApp() {
     setAiResponse("Thinking...");
 
     try {
-      const res = await fetch('http://localhost:5000/api/ask-ai', {
+      const res = await fetch(`${BASE_URL}/api/ask-ai`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: promptText }),
@@ -94,7 +97,7 @@ function FlowApp() {
     if (!promptText || !aiResponse) return alert("Run the flow first to generate a response!");
 
     try {
-      const res = await fetch('http://localhost:5000/api/save', {
+      const res = await fetch(`${BASE_URL}/api/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: promptText, response: aiResponse }),
